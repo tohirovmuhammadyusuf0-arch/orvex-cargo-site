@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Value CARGO — Contact</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .contact-page {
+            max-width: 1150px;
+            margin: auto;
+            padding: 70px 22px;
+        }
+        .contact-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .contact-heading span {
+            color: #00d9ff;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .contact-heading h1 {
+            color: #f4f8ff;
+            font-size: clamp(32px,5vw,52px);
+            margin: 15px 0;
+        }
+        .contact-heading p {
+            color: #8c9bb3;
+            line-height: 1.7;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 25px;
+        }
+        .contact-card {
+            padding: 30px;
+            border-radius: 20px;
+            background: #0c192c;
+            border: 1px solid rgba(126,174,255,.15);
+        }
+        .contact-item {
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(126,174,255,.12);
+        }
+        .contact-item:last-child { border: none; }
+        .contact-item small {
+            color: #00d9ff;
+            letter-spacing: 1px;
+        }
+        .contact-item h2 {
+            color: white;
+            font-size: 20px;
+            margin: 10px 0;
+        }
+        .contact-item p {
+            color: #8c9bb3;
+            line-height: 1.6;
+        }
+        .contact-item a {
+            display: inline-block;
+            margin-top: 12px;
+            color: #00d9ff;
+            text-decoration: none;
+        }
+        .contact-map {
+            min-height: 430px;
+            overflow: hidden;
+            border-radius: 20px;
+            border: 1px solid rgba(0,217,255,.2);
+        }
+        .contact-map iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 430px;
+            border: 0;
+        }
+        .contact-bottom {
+            margin-top: 30px;
+            padding: 35px;
+            border-radius: 20px;
+            background: linear-gradient(110deg,#102b49,#0c192c);
+            text-align: center;
+        }
+        .contact-bottom h2 {
+            color: white;
+            margin-bottom: 12px;
+        }
+        .contact-bottom p {
+            color: #a9bad2;
+            margin-bottom: 20px;
+        }
+        .contact-bottom a {
+            display: inline-block;
+            padding: 14px 25px;
+            background: linear-gradient(100deg,#168bff,#00d9ff);
+            color: #03101e;
+            border-radius: 10px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        @media(max-width:750px) {
+            .contact-page { padding: 40px 14px; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .contact-map, .contact-map iframe { min-height: 330px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">Value <span>CARGO</span></a>
+    <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/services">Services</a>
+        <a href="/tracking">Tracking</a>
+        <a href="/calculator">Calculator</a>
+        <a href="/about">About</a>
+        <a href="/contact" class="active">Contact</a>
+    </nav>
+    <select id="languageSelect" aria-label="Language">
+        <option value="uz">UZ</option>
+        <option value="en">EN</option>
+        <option value="cn">中文</option>
+    </select>
+</header>
+
+<main class="contact-page">
+    <section class="contact-heading">
+        <span data-i18n="contactLabel">ALOQA</span>
+        <h1 data-i18n="contactHeading1">Biz bilan bog‘laning</h1>
+        <p data-i18n="contactDescription">
+            Savollaringiz yoki takliflaringiz bo‘lsa, bizga murojaat qiling.
+        </p>
+    </section>
+
+    <section class="contact-grid">
+        <div class="contact-card">
+            <div class="contact-item">
+                <small data-i18n="locationLabel">MANZIL</small>
+                <h2>Value MCHJ</h2>
+                <p data-i18n="locationDescription">Bizning joylashuvimiz</p>
+                <a href="https://www.google.com/maps/place/Value+MCHJ/@40.5555535,70.917407,239m/" target="_blank" rel="noopener" data-i18n="mapButton">
+                    Google Maps orqali ochish
+                </a>
+            </div>
+
+            <div class="contact-item">
+                <small data-i18n="phoneLabel">TELEFON</small>
+                <h2>+330270550</h2>
+                <p data-i18n="phoneDescription">Telefon orqali bog‘laning</p>
+                <a href="tel:+330270550" data-i18n="callButton">Qo‘ng‘iroq qilish</a>
+            </div>
+        </div>
+
+        <div class="contact-map">
+            <iframe
+                src="https://maps.google.com/maps?q=40.5556503,70.9177629&z=16&output=embed"
+                loading="lazy"
+                title="Value MCHJ map"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </section>
+
+    <section class="contact-bottom">
+        <h2 data-i18n="contactHeading2">Value CARGO</h2>
+        <p data-i18n="roadOnly">Xitoy va O‘zbekiston o‘rtasida avtomobil yuk tashish</p>
+        <a href="tel:+330270550" data-i18n="callButton">Qo‘ng‘iroq qilish</a>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>© 2026 Value CARGO. All rights reserved.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

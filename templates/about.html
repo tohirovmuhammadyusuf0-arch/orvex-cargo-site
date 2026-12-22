@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Value CARGO — About</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .about-page {
+            max-width: 1150px;
+            margin: auto;
+            padding: 80px 22px;
+        }
+        .about-hero {
+            padding: 55px 35px;
+            border-radius: 24px;
+            background: linear-gradient(120deg,#0c192c,#102b49);
+            border: 1px solid rgba(0,217,255,.2);
+            text-align: center;
+        }
+        .about-tag {
+            color: #00d9ff;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .about-hero h1 {
+            color: #f4f8ff;
+            font-size: clamp(32px,6vw,55px);
+            margin: 20px 0;
+        }
+        .about-hero p {
+            color: #a9bad2;
+            max-width: 720px;
+            margin: auto;
+            line-height: 1.8;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 22px;
+            margin-top: 30px;
+        }
+        .about-card {
+            padding: 30px;
+            background: #0c192c;
+            border: 1px solid rgba(126,174,255,.15);
+            border-radius: 18px;
+        }
+        .about-card .number {
+            color: #00d9ff;
+            font-size: 32px;
+            font-weight: bold;
+        }
+        .about-card h2 {
+            color: #f4f8ff;
+            margin: 15px 0;
+        }
+        .about-card p {
+            color: #8c9bb3;
+            line-height: 1.8;
+        }
+        .about-route {
+            margin-top: 30px;
+            padding: 35px;
+            background: #091629;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(0,217,255,.15);
+        }
+        .route-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+        .route-city {
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .route-arrow {
+            color: #00d9ff;
+            font-size: 28px;
+        }
+        .about-contact {
+            text-align: center;
+            padding: 45px 20px;
+            margin-top: 30px;
+            background: linear-gradient(100deg,#102b49,#0c192c);
+            border-radius: 20px;
+        }
+        .about-contact h2 {
+            color: white;
+            margin-bottom: 15px;
+        }
+        .about-contact p {
+            color: #a9bad2;
+            margin-bottom: 25px;
+        }
+        .about-contact a {
+            display: inline-block;
+            padding: 14px 25px;
+            border-radius: 10px;
+            background: linear-gradient(100deg,#168bff,#00d9ff);
+            color: #03101e;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        @media(max-width:650px) {
+            .about-page { padding: 40px 14px; }
+            .about-hero { padding: 40px 20px; }
+            .about-grid { grid-template-columns: 1fr; }
+            .about-card { padding: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">Value <span>CARGO</span></a>
+    <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/services">Services</a>
+        <a href="/tracking">Tracking</a>
+        <a href="/calculator">Calculator</a>
+        <a href="/about" class="active">About</a>
+        <a href="/contact">Contact</a>
+    </nav>
+    <select id="languageSelect" aria-label="Language">
+        <option value="uz">UZ</option>
+        <option value="en">EN</option>
+        <option value="cn">中文</option>
+    </select>
+</header>
+
+<main class="about-page">
+    <section class="about-hero">
+        <div class="about-tag" data-i18n="aboutLabel">BIZ HAQIMIZDA</div>
+        <h1 data-i18n="aboutHeading1">Value CARGO</h1>
+        <p data-i18n="aboutDescription">
+            Xitoy va O‘zbekiston o‘rtasida avtomobil transporti orqali yuk tashish yo‘nalishiga mo‘ljallangan logistika platformasi.
+        </p>
+    </section>
+
+    <section class="about-grid">
+        <article class="about-card">
+            <div class="number">01</div>
+            <h2 data-i18n="aboutMissionTitle">Bizning maqsadimiz</h2>
+            <p data-i18n="aboutMissionText">
+                Yuk tashish jarayonini mijozlar uchun tushunarli va qulay qilish.
+            </p>
+        </article>
+
+        <article class="about-card">
+            <div class="number">02</div>
+            <h2 data-i18n="aboutDirectionTitle">Bizning yo‘nalishimiz</h2>
+            <p data-i18n="aboutDirectionText">
+                Xitoydan O‘zbekistonga va O‘zbekistondan Xitoyga avtomobil orqali yuk tashish.
+            </p>
+        </article>
+
+        <article class="about-card">
+            <div class="number">03</div>
+            <h2 data-i18n="aboutApproachTitle">Bizning yondashuvimiz</h2>
+            <p data-i18n="aboutApproachText">
+                Zamonaviy texnologiyalar va qulay raqamli xizmatlardan foydalanish.
+            </p>
+        </article>
+
+        <article class="about-card">
+            <div class="number">04</div>
+            <h2 data-i18n="aboutServiceTitle">Bizning xizmatimiz</h2>
+            <p data-i18n="aboutServiceText">
+                Faqat avtomobil transporti orqali yuk tashish xizmatiga e’tibor qaratamiz.
+            </p>
+        </article>
+    </section>
+
+    <section class="about-route">
+        <div class="about-tag" data-i18n="networkLabel">TRANSPORT YO‘NALISHI</div>
+        <div class="route-line">
+            <div class="route-city">🇨🇳 CHINA</div>
+            <div class="route-arrow">⇄</div>
+            <div class="route-city">🇺🇿 UZBEKISTAN</div>
+        </div>
+        <p style="color:#8c9bb3;margin-top:20px" data-i18n="roadOnly">
+            Faqat avtomobil transporti
+        </p>
+    </section>
+
+    <section class="about-contact">
+        <h2 data-i18n="contactHeading1">Biz bilan bog‘laning</h2>
+        <p data-i18n="contactDescription">Savollaringiz bo‘lsa, bizga murojaat qiling.</p>
+        <a href="/contact" data-i18n="contactButton">Bog‘lanish</a>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>© 2026 Value CARGO. All rights reserved.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

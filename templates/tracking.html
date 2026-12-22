@@ -1,0 +1,608 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050b16">
+
+    <title>Tracking | Value CARGO</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="background-glow"></div>
+<div class="grid-background"></div>
+
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <a href="/" class="logo">
+        <span class="logo-icon">O</span>
+
+        <span class="logo-text">
+            Value
+            <small data-i18n="logoSub">YUK LOGISTIKASI</small>
+        </span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+
+        <a href="/" data-i18n="home">Bosh sahifa</a>
+        <a href="/services" data-i18n="services">Xizmatlar</a>
+        <a href="/tracking" class="active" data-i18n="tracking">Yuk kuzatish</a>
+        <a href="/calculator" data-i18n="calculator">Kalkulyator</a>
+        <a href="/about" data-i18n="about">Biz haqimizda</a>
+        <a href="/contact" data-i18n="contactNav">Aloqa</a>
+
+    </nav>
+
+    <div class="nav-actions">
+
+        <select id="languageSelect" aria-label="Tilni tanlash">
+            <option value="uz">UZ</option>
+            <option value="en">EN</option>
+            <option value="cn">中文</option>
+        </select>
+
+        <a href="/contact" class="nav-button"
+           data-i18n="contactButton">
+            Bog'lanish ↗
+        </a>
+
+    </div>
+
+    <button class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Menyuni ochish"
+            aria-expanded="false">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </button>
+
+</header>
+
+
+<main>
+```html
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Value CARGO | Yukni kuzatish</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #050b16;
+            color: #f4f8ff;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .navbar {
+            min-height: 75px;
+            padding: 15px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(126,174,255,.14);
+            background: #081426;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #00d9ff;
+            font-size: 23px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            color: #aebdd2;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #00d9ff;
+        }
+
+        .hero {
+            padding: 85px 20px 55px;
+            text-align: center;
+            background:
+                radial-gradient(circle at 50% 0%, #12345a, transparent 65%);
+        }
+
+        .label {
+            display: inline-block;
+            color: #00d9ff;
+            font-size: 12px;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: clamp(35px, 6vw, 62px);
+            margin-bottom: 20px;
+        }
+
+        h1 span {
+            color: #00d9ff;
+        }
+
+        .hero p {
+            max-width: 580px;
+            margin: auto;
+            color: #8c9bb3;
+            line-height: 1.7;
+        }
+
+        .tracking-container {
+            width: min(760px, 92%);
+            margin: 0 auto 80px;
+        }
+
+        .tracking-card {
+            padding: 35px;
+            background: #0c192c;
+            border: 1px solid rgba(126,174,255,.17);
+            border-radius: 20px;
+            box-shadow: 0 15px 60px rgba(0,0,0,.2);
+        }
+
+        .tracking-card h2 {
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .tracking-card > p {
+            color: #8c9bb3;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .tracking-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .tracking-form input {
+            flex: 1;
+            min-width: 0;
+            padding: 16px;
+            background: #071426;
+            color: white;
+            border: 1px solid #263c58;
+            border-radius: 10px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .tracking-form input:focus {
+            border-color: #00d9ff;
+        }
+
+        .tracking-form button {
+            padding: 0 25px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #087bdb, #00c8e8);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .tracking-form button:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        .result {
+            display: none;
+            margin-top: 25px;
+            padding: 23px;
+            background: #071426;
+            border: 1px solid rgba(0,217,255,.2);
+            border-radius: 13px;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .result h3 {
+            color: #00d9ff;
+            margin-bottom: 18px;
+            font-size: 20px;
+        }
+
+        .result-row {
+            padding: 13px 0;
+            border-bottom: 1px solid rgba(126,174,255,.12);
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .result-row:last-child {
+            border-bottom: none;
+        }
+
+        .result-row span {
+            color: #8c9bb3;
+            font-size: 14px;
+        }
+
+        .result-row strong {
+            text-align: right;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            color: #00d9ff;
+        }
+
+        .message {
+            margin-top: 20px;
+            padding: 14px;
+            border-radius: 9px;
+            background: rgba(0,217,255,.08);
+            color: #7ceaff;
+            display: none;
+            line-height: 1.5;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .error {
+            background: rgba(255,70,70,.1);
+            color: #ff9292;
+        }
+
+        .route {
+            width: min(760px, 92%);
+            margin: 0 auto 80px;
+            text-align: center;
+        }
+
+        .route h2 {
+            font-size: 30px;
+            margin-bottom: 35px;
+        }
+
+        .route-line {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .country {
+            padding: 20px 30px;
+            background: #0c192c;
+            border: 1px solid #203651;
+            border-radius: 13px;
+        }
+
+        .country strong {
+            display: block;
+            color: #00d9ff;
+            font-size: 20px;
+        }
+
+        .country small {
+            display: block;
+            color: #8c9bb3;
+            margin-bottom: 8px;
+        }
+
+        .arrow {
+            color: #00d9ff;
+            font-size: 30px;
+        }
+
+        footer {
+            padding: 25px 7%;
+            text-align: center;
+            border-top: 1px solid rgba(126,174,255,.14);
+            color: #8c9bb3;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            .navbar {
+                padding: 15px 5%;
+                flex-direction: column;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                padding-top: 60px;
+            }
+
+            .tracking-card {
+                padding: 22px 16px;
+            }
+
+            .tracking-form {
+                flex-direction: column;
+            }
+
+            .tracking-form button {
+                padding: 15px;
+            }
+
+            .result-row {
+                flex-direction: column;
+                gap: 7px;
+            }
+
+            .result-row strong {
+                text-align: left;
+            }
+
+            .route-line {
+                flex-direction: column;
+            }
+
+            .arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <a href="/" class="logo">Value CARGO</a>
+
+        <div class="nav-links">
+            <a href="/">Bosh sahifa</a>
+            <a href="/services">Xizmatlar</a>
+            <a href="/about">Biz haqimizda</a>
+            <a href="/contact">Aloqa</a>
+        </div>
+
+    </nav>
+
+
+    <section class="hero">
+
+        <span class="label">Value DIGITAL TRACKING</span>
+
+        <h1>
+            Yukingizni <span>kuzatib boring.</span>
+        </h1>
+
+        <p>
+            Tracking raqamingizni kiriting va yukingizning
+            joriy holati hamda joylashuvi haqida ma'lumot oling.
+        </p>
+
+    </section>
+
+
+    <main>
+
+        <section class="tracking-container">
+
+            <div class="tracking-card">
+
+                <h2>Yukni kuzatish</h2>
+
+                <p>
+                    Admin tomonidan sizga berilgan tracking
+                    raqamini quyidagi maydonga kiriting.
+                </p>
+
+                <form class="tracking-form" id="trackingForm">
+
+                    <input
+                        type="text"
+                        id="trackingNumber"
+                        placeholder="Masalan: ValueA1B2C3D4"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit" id="searchButton">
+                        Kuzatish ↗
+                    </button>
+
+                </form>
+
+                <div class="message" id="message"></div>
+
+                <div class="result" id="result">
+
+                    <h3>✓ Yuk ma'lumotlari topildi</h3>
+
+                    <div class="result-row">
+                        <span>Tracking raqami</span>
+                        <strong id="resultTracking"></strong>
+                    </div>
+
+                    <div class="result-row">
+                        <span>Yuk holati</span>
+                        <strong class="status" id="resultStatus"></strong>
+                    </div>
+
+                    <div class="result-row">
+                        <span>Joylashuvi</span>
+                        <strong id="resultLocation"></strong>
+                    </div>
+
+                    <div class="result-row">
+                        <span>Qo‘shimcha izoh</span>
+                        <strong id="resultNote"></strong>
+                    </div>
+
+                    <div class="result-row">
+                        <span>Oxirgi yangilanish</span>
+                        <strong id="resultDate"></strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="route">
+
+            <h2>Bizning asosiy yo‘nalishimiz</h2>
+
+            <div class="route-line">
+
+                <div class="country">
+                    <small>Boshlanish</small>
+                    <strong>XITOY 🇨🇳</strong>
+                </div>
+
+                <div class="arrow">⟶</div>
+
+                <div class="country">
+                    <small>Manzil</small>
+                    <strong>O‘ZBEKISTON 🇺🇿</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        © 2026 Value CARGO. Barcha huquqlar himoyalangan.
+    </footer>
+
+
+    <script>
+
+        const trackingForm = document.getElementById("trackingForm");
+        const trackingInput = document.getElementById("trackingNumber");
+        const searchButton = document.getElementById("searchButton");
+        const result = document.getElementById("result");
+        const message = document.getElementById("message");
+
+        trackingForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const number = trackingInput.value.trim().toUpperCase();
+
+            if (!number) {
+                return;
+            }
+
+            result.classList.remove("show");
+            message.classList.remove("error");
+            message.classList.add("show");
+            message.textContent = "Yuk ma'lumotlari qidirilmoqda...";
+
+            searchButton.disabled = true;
+            searchButton.textContent = "Qidirilmoqda...";
+
+            try {
+
+                const response = await fetch(
+                    "/api/track/" + encodeURIComponent(number)
+                );
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+
+                    message.classList.add("error");
+                    message.textContent =
+                        data.message || "Tracking raqami topilmadi.";
+
+                    return;
+                }
+
+                const shipment = data.shipment;
+
+                document.getElementById("resultTracking").textContent =
+                    shipment.tracking_number;
+
+                document.getElementById("resultStatus").textContent =
+                    shipment.status;
+
+                document.getElementById("resultLocation").textContent =
+                    shipment.location;
+
+                document.getElementById("resultNote").textContent =
+                    shipment.note || "Izoh mavjud emas";
+
+                document.getElementById("resultDate").textContent =
+                    shipment.updated_at;
+
+                message.classList.remove("show");
+                result.classList.add("show");
+
+            } catch (error) {
+
+                message.classList.add("error");
+                message.textContent =
+                    "Server bilan aloqa yo‘q. Flask serverini tekshiring.";
+
+            } finally {
+
+                searchButton.disabled = false;
+                searchButton.textContent = "Kuzatish ↗";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
+```

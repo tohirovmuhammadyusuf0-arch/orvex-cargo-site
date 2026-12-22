@@ -1,0 +1,1095 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#050b16">
+
+    <title>VALUE CARGO | Xalqaro logistika</title>
+
+    <meta name="description" content="VALUE CARGO — Xitoydan O'zbekistonga avtomobil transporti orqali xalqaro yuk tashish xizmatlari.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="background-glow"></div>
+<div class="grid-background"></div>
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+    <a href="#home" class="logo">
+        <span class="logo-icon">V</span>
+        <span class="logo-text">
+            VALUE CARGO
+            <small data-i18n="logoSub">INTERNATIONAL LOGISTICS</small>
+        </span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="#home" data-i18n="home">Bosh sahifa</a>
+        <a href="#services" data-i18n="services">Xizmatlar</a>
+        <a href="#network" data-i18n="network">Yo'nalishlar</a>
+        <a href="#calculator" data-i18n="calculator">Kalkulyator</a>
+        <a href="#delivery-process" data-i18n="navDelivery">Yetkazib berish</a>
+        <a href="#faq" data-i18n="navFaq">Savol-javob</a>
+        <a href="#about" data-i18n="about">Biz haqimizda</a>
+        <a href="#contact" data-i18n="contactButton">Bog'lanish</a>
+    </nav>
+
+    <div class="nav-actions">
+        <select id="languageSelect" aria-label="Tilni tanlash">
+            <option value="uz">UZ</option>
+            <option value="en">EN</option>
+            <option value="cn">中文</option>
+        </select>
+
+        <a href="#contact" class="nav-button" data-i18n="contactButton">
+            Bog'lanish ↗
+        </a>
+    </div>
+
+    <button class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Menyuni ochish"
+            aria-expanded="false"
+            data-i18n-aria="menuLabel">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+</header>
+
+<main>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="hero-label">
+                <span class="live-dot"></span>
+                <span data-i18n="heroLabel">XALQARO AVTOMOBIL LOGISTIKASI</span>
+            </div>
+
+            <h1>
+                <span class="title-line" data-i18n="heroTitle1">Global savdoni</span>
+                <span data-i18n="heroTitle2">harakatga keltiramiz.</span>
+            </h1>
+
+            <p class="hero-description" data-i18n="heroDescription">
+                Xitoydan O'zbekistonga avtomobil transporti orqali ishonchli, xavfsiz va zamonaviy yuk tashish xizmatlari.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#services" class="primary-button">
+                    <span data-i18n="exploreButton">Xizmatlarimiz</span>
+                    <span>↗</span>
+                </a>
+
+                <a href="#contact" class="secondary-button">
+                    <span data-i18n="contactButton">Biz bilan bog'lanish</span>
+                    <span>→</span>
+                </a>
+            </div>
+
+            <div class="hero-features">
+
+                <div class="feature">
+                    <span class="feature-icon">◈</span>
+                    <div>
+                        <strong>Truck Freight</strong>
+                        <small data-i18n="feature1">Avtomobil transporti</small>
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <span class="feature-icon">⌖</span>
+                    <div>
+                        <strong>Reliable Service</strong>
+                        <small data-i18n="featureReliable">Ishonchli logistika</small>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- GLOBAL VISUAL -->
+        <div class="hero-visual">
+
+            <div class="visual-top">
+                <span data-i18n="visualTitle">VALUE CARGO / GLOBAL TARMOQ</span>
+
+                <span class="online-status">
+                    <i></i>
+                    <span data-i18n="visualStatus">LOGISTIKA YO'NALISHI</span>
+                </span>
+            </div>
+
+            <div class="map-area">
+
+                <div class="map-glow"></div>
+
+                <div class="globe">
+                    <div class="globe-grid"></div>
+                    <div class="continent continent-one"></div>
+                    <div class="continent continent-two"></div>
+                    <div class="continent continent-three"></div>
+                    <div class="globe-light"></div>
+                </div>
+
+                <svg class="route-svg" viewBox="0 0 600 350" preserveAspectRatio="none">
+                    <defs>
+                        <linearGradient id="routeGradient">
+                            <stop offset="0%" stop-color="#168bff"/>
+                            <stop offset="100%" stop-color="#00e5ff"/>
+                        </linearGradient>
+                    </defs>
+
+                    <path class="route-path"
+                          d="M 425 115 Q 310 15 180 175"
+                          stroke="url(#routeGradient)"
+                          stroke-width="2.5"
+                          stroke-dasharray="7 8"
+                          fill="none"/>
+
+                    <circle cx="425" cy="115" r="6" fill="#00d9ff"/>
+                    <circle cx="180" cy="175" r="6" fill="#168bff"/>
+                </svg>
+
+                <div class="map-point point-china">
+                    <span></span>
+                    <div>
+                        <strong data-i18n="china">XITOY</strong>
+                        <small data-i18n="origin">Boshlanish nuqtasi</small>
+                    </div>
+                </div>
+
+                <div class="map-point point-uzbekistan">
+                    <span></span>
+                    <div>
+                        <strong data-i18n="uzbekistan">O'ZBEKISTON</strong>
+                        <small data-i18n="destination">Manzil</small>
+                    </div>
+                </div>
+
+                <div class="floating-card route-card">
+                    <small data-i18n="mainTransport">ASOSIY TRANSPORT YO'NALISHI</small>
+                    <strong>CN <span>→</span> UZ</strong>
+                    <div class="route-card-line"></div>
+                    <small data-i18n="roadFreight">AVTOMOBIL YUK TASHISH</small>
+                </div>
+
+                <div class="truck-illustration">
+                    <svg viewBox="0 0 250 115" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Yuk avtomobili">
+                        <defs>
+                            <linearGradient id="truckBody" x1="0" x2="1">
+                                <stop offset="0%" stop-color="#168bff"/>
+                                <stop offset="100%" stop-color="#00d9ff"/>
+                            </linearGradient>
+                        </defs>
+
+                        <rect x="12" y="17" width="145" height="65" rx="5" fill="url(#truckBody)" opacity="0.94"/>
+                        <path d="M20 28 H148 M20 40 H148 M20 52 H148 M20 64 H148" stroke="#d9f5ff" stroke-width="1" opacity=".16"/>
+                        <path d="M157 44 H192 L222 68 V83 H157 Z" fill="#0b4e88"/>
+                        <path d="M177 48 H190 L212 67 H177 Z" fill="#75dfff"/>
+                        <path d="M212 68 H222 V83 H212 Z" fill="#168bff"/>
+                        <rect x="217" y="70" width="6" height="6" rx="2" fill="#c8f5ff"/>
+
+                        <g fill="#060c17" stroke="#429fff" stroke-width="3">
+                            <circle cx="55" cy="85" r="15"/>
+                            <circle cx="153" cy="85" r="15"/>
+                            <circle cx="204" cy="85" r="15"/>
+                        </g>
+
+                        <g fill="#a5dfff">
+                            <circle cx="55" cy="85" r="5"/>
+                            <circle cx="153" cy="85" r="5"/>
+                            <circle cx="204" cy="85" r="5"/>
+                        </g>
+
+                        <path d="M0 104 H250" stroke="#168bff" stroke-width="2" opacity=".5"/>
+                    </svg>
+                </div>
+
+                <div class="visual-coordinate">
+                    <span class="coordinate-dot"></span>
+                    <span data-i18n="liveVisualization">LOGISTIKA YO'NALISHI VIZUALIZATSIYASI</span>
+                </div>
+
+            </div>
+
+            <div class="visual-bottom">
+                <div>
+                    <small data-i18n="transportLabel">TRANSPORT</small>
+                    <strong data-i18n="truck">YUK MASHINASI</strong>
+                </div>
+
+                <div>
+                    <small data-i18n="originLabel">BOSHLANISH</small>
+                    <strong>CHINA</strong>
+                </div>
+
+                <div>
+                    <small data-i18n="destinationLabel">MANZIL</small>
+                    <strong data-i18n="uzbekistanShort">UZBEKISTAN</strong>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="statistics">
+        <div class="stat-item">
+            <span class="stat-number">01</span>
+            <span class="stat-description" data-i18n="stat1">Transport turi</span>
+        </div>
+
+        <div class="stat-item">
+            <span class="stat-number">CN → UZ</span>
+            <span class="stat-description" data-i18n="stat2">Asosiy yo'nalish</span>
+        </div>
+
+        <div class="stat-item">
+            <span class="stat-number">ROAD</span>
+            <span class="stat-description" data-i18n="stat3">Yuk tashish tizimi</span>
+        </div>
+
+        <div class="stat-item">
+            <span class="stat-number">SMART</span>
+            <span class="stat-description" data-i18n="stat4">Raqamli xizmatlar</span>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services-section" id="services">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-label" data-i18n="servicesLabel">BIZNING XIZMAT / 01</span>
+                <h2>
+                    <span data-i18n="serviceHeading1">Ishonchli avtomobil</span>
+                    <span data-i18n="serviceHeading2">yuk tashish.</span>
+                </h2>
+            </div>
+
+            <p data-i18n="servicesDescription">
+                Xitoydan O'zbekistonga avtomobil transporti orqali yuklaringizni yetkazib berish.
+            </p>
+        </div>
+
+        <div class="services-grid">
+            <article class="service-card truck-card">
+
+                <div class="service-top">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 7h11v11H3z"/>
+                            <path d="M14 11h4l3 3v4h-7z"/>
+                            <circle cx="7.5" cy="18.5" r="2"/>
+                            <circle cx="17.5" cy="18.5" r="2"/>
+                        </svg>
+                    </div>
+
+                    <span class="service-number" data-i18n="serviceNumber">01 / AVTOMOBIL YUK TASHISH</span>
+                </div>
+
+                <div class="service-content">
+                    <h3 data-i18n="truckTitle">Truck Freight</h3>
+
+                    <p data-i18n="truckDescription">
+                        Xitoydan O'zbekistonga yuklaringizni zamonaviy yuk avtomobillari orqali xavfsiz va ishonchli yetkazib beramiz.
+                    </p>
+
+                    <a href="#calculator" class="service-link">
+                        <span data-i18n="learnMore">Batafsil ko'rish</span>
+                        <span>↗</span>
+                    </a>
+                </div>
+
+                <div class="truck-decoration">
+                    <svg viewBox="0 0 250 115" fill="none">
+                        <rect x="10" y="15" width="145" height="68" rx="4" fill="#168bff"/>
+                        <path d="M155 42H193L224 68V84H155Z" fill="#0876bd"/>
+                        <path d="M177 47H191L213 67H177Z" fill="#85dfff"/>
+                        <circle cx="55" cy="85" r="14" fill="#050b16" stroke="#00d9ff" stroke-width="4"/>
+                        <circle cx="157" cy="85" r="14" fill="#050b16" stroke="#00d9ff" stroke-width="4"/>
+                        <circle cx="205" cy="85" r="14" fill="#050b16" stroke="#00d9ff" stroke-width="4"/>
+                    </svg>
+                </div>
+
+            </article>
+        </div>
+    </section>
+
+    <!-- NETWORK -->
+    <section class="network-section" id="network">
+
+        <div class="network-content">
+            <span class="section-label" data-i18n="networkLabel">ASOSIY YO'NALISHIMIZ</span>
+
+            <h2>
+                <span data-i18n="networkHeading1">Xitoydan</span>
+                <span data-i18n="networkHeading2">O'zbekistonga.</span>
+            </h2>
+
+            <p data-i18n="networkDescription">
+                Bizning asosiy yo'nalishimiz Xitoy va O'zbekiston o'rtasidagi xalqaro avtomobil transporti aloqalaridir.
+            </p>
+
+            <div class="route-countries">
+                <div class="country">
+                    <span class="country-code">CN</span>
+                    <div>
+                        <small data-i18n="origin">Boshlanish</small>
+                        <strong data-i18n="china">Xitoy</strong>
+                    </div>
+                </div>
+
+                <span class="country-arrow">⟶</span>
+
+                <div class="country">
+                    <span class="country-code uz-code">UZ</span>
+                    <div>
+                        <small data-i18n="destination">Manzil</small>
+                        <strong data-i18n="uzbekistan">O'zbekiston</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="network-transport">
+                <span>▰</span>
+                <span data-i18n="roadOnly">FAQAT AVTOMOBIL TRANSPORTI</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALCULATOR -->
+    <section class="calculator-section" id="calculator">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="section-label" data-i18n="cargoCalcSectionLabel">YUK TARIFINI ANIQLASH</span>
+
+                <h2>
+                    <span data-i18n="cargoCalcHeading1">Yukingiz uchun</span>
+                    <span data-i18n="cargoCalcHeading2">tarifni aniqlang.</span>
+                </h2>
+
+                <p data-i18n="cargoCalcDescription">
+                    Mahsulot hajmi, og‘irligi va jo‘natish shahrini kiriting.
+                </p>
+            </div>
+
+            <div class="calculator-content">
+
+                <form id="cargoForm" class="calculator-form">
+
+                    <div class="form-field">
+                        <label for="cargoName" data-i18n="cargoNameLabel">Mahsulot nomi</label>
+
+                        <input type="text"
+                               id="cargoName"
+                               placeholder="Masalan: Kiyimlar"
+                               data-i18n-placeholder="cargoNamePlaceholder"
+                               required>
+                    </div>
+
+                    <div class="form-field city-selection">
+
+                        <label class="city-title" data-i18n="cargoCityLabel">
+                            Jo‘natish shahrini tanlang
+                        </label>
+
+                        <div class="city-options">
+
+                            <label class="city-card">
+                                <input type="radio" name="cargoCityChoice" value="urumchi" checked>
+                                <span class="city-card-content">
+                                    <span class="city-icon">🏙️</span>
+                                    <span class="city-name" data-i18n="cityUrumchi">Urumchi</span>
+                                    <span class="city-description" data-i18n="cityCountry">Xitoy</span>
+                                    <span class="city-check">✓</span>
+                                </span>
+                            </label>
+
+                            <label class="city-card">
+                                <input type="radio" name="cargoCityChoice" value="yiwu">
+                                <span class="city-card-content">
+                                    <span class="city-icon">🌆</span>
+                                    <span class="city-name" data-i18n="cityYiwu">Yiwu</span>
+                                    <span class="city-description" data-i18n="cityCountry">Xitoy</span>
+                                    <span class="city-check">✓</span>
+                                </span>
+                            </label>
+
+                            <label class="city-card">
+                                <input type="radio" name="cargoCityChoice" value="qashqar">
+                                <span class="city-card-content">
+                                    <span class="city-icon">🏯</span>
+                                    <span class="city-name" data-i18n="cityQashqar">Qashqar</span>
+                                    <span class="city-description" data-i18n="cityCountry">Xitoy</span>
+                                    <span class="city-check">✓</span>
+                                </span>
+                            </label>
+
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="cargoVolume" data-i18n="cargoVolumeLabel">Yuk hajmi (m³)</label>
+                        <input type="number"
+                               id="cargoVolume"
+                               min="0.001"
+                               step="any"
+                               placeholder="Masalan: 3.6"
+                               data-i18n-placeholder="cargoVolumePlaceholder"
+                               required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="cargoWeight" data-i18n="cargoWeightLabel">Yuk og‘irligi (kg)</label>
+                        <input type="number"
+                               id="cargoWeight"
+                               min="0.01"
+                               step="any"
+                               placeholder="Masalan: 30"
+                               data-i18n-placeholder="cargoWeightPlaceholder"
+                               required>
+                    </div>
+
+                    <button type="submit" class="primary-button" data-i18n="cargoCalculateButton">
+                        Tarifni aniqlash
+                    </button>
+
+                </form>
+
+                <div id="calculatorResult" class="calculator-result" hidden>
+
+                    <h3 data-i18n="cargoResultHeading">Hisoblash natijasi</h3>
+
+                    <p>
+                        <span data-i18n="cargoResultNameLabel">Mahsulot nomi:</span>
+                        <strong id="resultName"></strong>
+                    </p>
+
+                    <p>
+                        <span data-i18n="cargoResultCityLabel">Jo‘natish shahri:</span>
+                        <strong id="resultCity"></strong>
+                    </p>
+
+                    <p>
+                        <span data-i18n="cargoResultVolumeLabel">Yuk hajmi:</span>
+                        <strong id="resultVolume"></strong>
+                    </p>
+
+                    <p>
+                        <span data-i18n="cargoResultWeightLabel">Yuk og‘irligi:</span>
+                        <strong id="resultWeight"></strong>
+                    </p>
+
+                    <h2>
+                        <span data-i18n="cargoRateLabel">1 kub uchun tarif:</span>
+                        <span id="resultRate"></span>
+                    </h2>
+
+                    <h2 class="total-price">
+                        <span data-i18n="cargoTotalLabel">Umumiy narx:</span>
+                        <span id="resultTotal"></span>
+                    </h2>
+
+                    <p class="price-note" data-i18n="cargoPriceNote">
+                        Diqqat! Bu taxminiy hisob-kitob. Aniq narxni bilish uchun biz bilan bog‘laning.
+                    </p>
+
+                </div>
+
+                <p id="calculatorMessage" aria-live="polite"></p>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- DELIVERY PROCESS -->
+    <section class="delivery-process" id="delivery-process">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="section-label" data-i18n="deliverySectionLabel">BIZNING ISH JARAYONIMIZ</span>
+
+                <h2>
+                    <span data-i18n="deliveryHeading1">Yukingiz biz bilan</span>
+                    <span data-i18n="deliveryHeading2">qanday yetib keladi?</span>
+                </h2>
+
+                <p data-i18n="deliveryDescription">
+                    Xitoydan O‘zbekistongacha — har bir bosqichda ishonchli xizmat.
+                </p>
+            </div>
+
+            <div class="process-timeline">
+
+                <div class="process-line"></div>
+
+                <div class="process-step">
+                    <div class="process-image">
+                        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=700" alt="Buyurtma qabul qilish" loading="lazy">
+                        <span class="process-number">01</span>
+                    </div>
+
+                    <div class="process-content">
+                        <span class="process-tag" data-i18n="deliveryStep1Label">BIRINCHI BOSQICH</span>
+                        <h3 data-i18n="deliveryStep1Title">Buyurtma qabul qilish</h3>
+                        <p data-i18n="deliveryStep1Text">Mijoz yuk ma’lumotlarini yuboradi va jo‘natish shahri tanlanadi.</p>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-image">
+                        <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?w=700" alt="Yukni omborga qabul qilish" loading="lazy">
+                        <span class="process-number">02</span>
+                    </div>
+
+                    <div class="process-content">
+                        <span class="process-tag" data-i18n="deliveryStep2Label">IKKINCHI BOSQICH</span>
+                        <h3 data-i18n="deliveryStep2Title">Yukni qabul qilish</h3>
+                        <p data-i18n="deliveryStep2Text">Yuk omborga qabul qilinadi va kerakli ma’lumotlar qayd etiladi.</p>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-image">
+                        <img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=700" alt="Xalqaro yuk tashish" loading="lazy">
+                        <span class="process-number">03</span>
+                    </div>
+
+                    <div class="process-content">
+                        <span class="process-tag" data-i18n="deliveryStep3Label">UCHINCHI BOSQICH</span>
+                        <h3 data-i18n="deliveryStep3Title">Xalqaro yetkazib berish</h3>
+                        <p data-i18n="deliveryStep3Text">Yuk Xitoydan O‘zbekiston tomon yo‘lga chiqariladi.</p>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-image">
+                        <img src="https://images.unsplash.com/photo-1607082349566-187342175e2f?w=700" alt="Yukni mijozga topshirish" loading="lazy">
+                        <span class="process-number">04</span>
+                    </div>
+
+                    <div class="process-content">
+                        <span class="process-tag" data-i18n="deliveryStep4Label">YAKUNIY BOSQICH</span>
+                        <h3 data-i18n="deliveryStep4Title">Yukni topshirish</h3>
+                        <p data-i18n="deliveryStep4Text">Yuk belgilangan manzilda mijozga topshiriladi.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about-section" id="about">
+
+        <span class="section-label" data-i18n="aboutLabel">VALUE CARGO HAQIDA</span>
+
+        <h2>
+            <span data-i18n="aboutHeading1">Chegaralardan</span>
+            <span data-i18n="aboutHeading2">yuqoriga intilamiz.</span>
+        </h2>
+
+        <p data-i18n="aboutDescription">
+            VALUE CARGO — Xitoy va O'zbekiston o'rtasidagi avtomobil yuk tashish xizmatlariga yo'naltirilgan logistika platformasi. Bizning maqsadimiz yuk tashish jarayonini qulay va shaffof qilish.
+        </p>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section" id="faq">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label" data-i18n="faqSectionLabel">FAQ / SAVOL-JAVOB</span>
+                    <h2>
+                        <span data-i18n="faqHeading1">Ko‘p beriladigan</span>
+                        <span data-i18n="faqHeading2">savollar.</span>
+                    </h2>
+                </div>
+
+                <p data-i18n="faqDescription">
+                    VALUE CARGO xizmatlari haqida kerakli ma’lumotlarni shu yerdan topishingiz mumkin.
+                </p>
+            </div>
+
+            <div class="faq-list">
+
+                <div class="faq-item">
+                    <button class="faq-question" type="button" aria-expanded="false">
+                        <span>01</span>
+                        <strong data-i18n="faqQ1">Qaysi shaharlardan yuk jo‘natish mumkin?</strong>
+                        <i>+</i>
+                    </button>
+                    <div class="faq-answer">
+                        <p data-i18n="faqA1">Yuklarni Xitoyning Urumchi, Yiwu va Qashqar shaharlaridan jo‘natish uchun tarifni aniqlashingiz mumkin.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" type="button" aria-expanded="false">
+                        <span>02</span>
+                        <strong data-i18n="faqQ2">Yuk narxi qanday aniqlanadi?</strong>
+                        <i>+</i>
+                    </button>
+                    <div class="faq-answer">
+                        <p data-i18n="faqA2">Yuk hajmi, og‘irligi va jo‘natish shahri asosida tarif jadvalidan mos narx aniqlanadi.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" type="button" aria-expanded="false">
+                        <span>03</span>
+                        <strong data-i18n="faqQ3">Kalkulyatordagi tarif aniq narxmi?</strong>
+                        <i>+</i>
+                    </button>
+                    <div class="faq-answer">
+                        <p data-i18n="faqA3">Yo‘q. Kalkulyatordagi tarif taxminiy ma’lumot beradi. Yakuniy narxni aniqlash uchun biz bilan bog‘laning.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" type="button" aria-expanded="false">
+                        <span>04</span>
+                        <strong data-i18n="faqQ4">Yuk qancha vaqtda yetib keladi?</strong>
+                        <i>+</i>
+                    </button>
+                    <div class="faq-answer">
+                        <p data-i18n="faqA4">Yetkazib berish muddati yo‘nalish va yuk jo‘natish sharoitlariga bog‘liq. Aniq ma’lumot uchun bizga murojaat qiling.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" type="button" aria-expanded="false">
+                        <span>05</span>
+                        <strong data-i18n="faqQ5">Buyurtma berish uchun nima qilish kerak?</strong>
+                        <i>+</i>
+                    </button>
+                    <div class="faq-answer">
+                        <p data-i18n="faqA5">Mahsulot nomi, hajmi, og‘irligi va jo‘natish shahrini tayyorlab, biz bilan telefon orqali bog‘laning.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ CTA -->
+    <section class="faq-cta">
+
+        <div class="faq-cta-glow"></div>
+
+        <div class="faq-cta-content">
+            <span class="section-label">VALUE CARGO / SUPPORT</span>
+
+            <h2 data-i18n="faqCtaTitle">Savolingizga javob topmadingizmi?</h2>
+
+            <p data-i18n="faqCtaText">
+                Biz bilan bog‘laning. Sizga kerakli ma’lumotlarni taqdim etishdan mamnunmiz.
+            </p>
+
+            <a href="#contact" class="faq-cta-button">
+                <span data-i18n="faqCtaButton">Biz bilan bog‘lanish ↗</span>
+            </a>
+        </div>
+
+        <div class="faq-cta-decoration">
+            <span>V</span>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact-section" id="contact">
+
+        <div class="contact-heading">
+            <span class="section-label" data-i18n="contactLabel">BIZ BILAN BOG'LANING</span>
+
+            <h2>
+                <span data-i18n="contactHeading1">Birgalikda</span>
+                <span data-i18n="contactHeading2">harakat qilamiz.</span>
+            </h2>
+
+            <p data-i18n="contactDescription">
+                Savollaringiz yoki yuk tashish bo'yicha murojaatlaringiz uchun biz bilan bog'laning.
+            </p>
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="contact-card">
+                <div class="contact-icon">⌖</div>
+                <small data-i18n="locationLabel">MANZILIMIZ</small>
+                <h3>Value MCHJ</h3>
+
+                <p data-i18n="locationDescription">
+                    Bizning manzilimizni Google Maps orqali ko'ring.
+                </p>
+
+                <a href="https://www.google.com/maps/place/Value+MCHJ/@40.5555535,70.917407,239m/"
+                   target="_blank"
+                   rel="noopener"
+                   class="contact-link"
+                   data-i18n="mapButton">
+                    Google Maps orqali ochish ↗
+                </a>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-icon">☎</div>
+                <small data-i18n="phoneLabel">TELEFON RAQAMI</small>
+                <h3>+998 33 027 05 50</h3>
+
+                <p data-i18n="phoneDescription">
+                    Telefon orqali biz bilan bog'laning.
+                </p>
+
+                <a href="tel:+998330270550"
+                   class="contact-link"
+                   data-i18n="callButton">
+                    Qo'ng'iroq qilish ↗
+                </a>
+            </div>
+
+        </div>
+
+        <!-- GOOGLE MAP -->
+        <div class="map-container">
+
+            <div class="map-heading">
+                <div>
+                    <span class="section-label" data-i18n="mapLabel">BIZNI TOPING</span>
+                    <h3 data-i18n="mapTitle">Bizning manzilimiz</h3>
+                </div>
+
+                <span class="map-status">
+                    <span class="live-dot"></span>
+                    GOOGLE MAPS
+                </span>
+            </div>
+
+            <iframe
+                src="https://maps.google.com/maps?q=40.5556503,70.9177629&z=17&output=embed"
+                width="100%"
+                height="390"
+                style="border:0;"
+                allowfullscreen
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Value Cargo xaritasi"
+                data-i18n-title="mapIframeTitle">
+            </iframe>
+
+        </div>
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <a href="#home" class="logo">
+        <span class="logo-icon">V</span>
+        <span class="logo-text">
+            VALUE CARGO
+            <small data-i18n="logoSub">INTERNATIONAL LOGISTICS</small>
+        </span>
+    </a>
+
+    <p data-i18n="footerText">
+        © 2026 VALUE CARGO. Barcha huquqlar himoyalangan.
+    </p>
+
+    <a href="#home" class="back-top" data-i18n="backTop">
+        YUQORIGA ↑
+    </a>
+
+</footer>
+
+<!-- MAIN JAVASCRIPT -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+<!-- CARGO CALCULATOR -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("cargoForm");
+    if (!form) return;
+
+    const tariffs = [
+        { max: 50, urumchi: 50, yiwu: 80, qashqar: 30 },
+        { max: 100, urumchi: 80, yiwu: 100, qashqar: 60 },
+        { max: 150, urumchi: 100, yiwu: 140, qashqar: 80 },
+        { max: 200, urumchi: 120, yiwu: 170, qashqar: 100 },
+        { max: 250, urumchi: 150, yiwu: 200, qashqar: 140 },
+        { max: 300, urumchi: 180, yiwu: 230, qashqar: 180 },
+        { max: 350, urumchi: 210, yiwu: 260, qashqar: 220 },
+        { max: 400, urumchi: 240, yiwu: 320, qashqar: 240 },
+        { max: 500, urumchi: 300, yiwu: 350, qashqar: 260 },
+        { max: 600, urumchi: 330, yiwu: 380, qashqar: 280 },
+        { max: 700, urumchi: 350, yiwu: 400, qashqar: 300 },
+        { max: 800, urumchi: 370, yiwu: 420, qashqar: 320 },
+        { max: 900, urumchi: 400, yiwu: 450, qashqar: 350 },
+        { max: 1000, urumchi: 450, yiwu: 500, qashqar: 370 }
+    ];
+
+    const cityNames = {
+        urumchi: "Urumchi",
+        yiwu: "Yiwu",
+        qashqar: "Qashqar"
+    };
+
+    const cityKeys = {
+        urumchi: "cityUrumchi",
+        yiwu: "cityYiwu",
+        qashqar: "cityQashqar"
+    };
+
+    const result = document.getElementById("calculatorResult");
+    const message = document.getElementById("calculatorMessage");
+
+    let calculatedData = null;
+    let messageKey = "";
+
+    function translate(key, fallback) {
+        if (
+            typeof translations !== "undefined" &&
+            typeof currentLanguage !== "undefined"
+        ) {
+            return translations[currentLanguage]?.[key] || fallback;
+        }
+        return fallback;
+    }
+
+    function getLocale() {
+        if (typeof currentLanguage === "undefined") return "uz-UZ";
+
+        if (currentLanguage === "cn") return "zh-CN";
+        if (currentLanguage === "en") return "en-US";
+
+        return "uz-UZ";
+    }
+
+    function showResult() {
+
+        if (!calculatedData) return;
+
+        const data = calculatedData;
+        const locale = getLocale();
+
+        document.getElementById("resultName").textContent = data.name;
+
+        document.getElementById("resultCity").textContent =
+            translate(cityKeys[data.city], cityNames[data.city]);
+
+        document.getElementById("resultVolume").textContent =
+            data.volume.toLocaleString(locale) + " m³";
+
+        document.getElementById("resultWeight").textContent =
+            data.weight.toLocaleString(locale) + " kg";
+
+        document.getElementById("resultRate").textContent =
+            data.rate.toLocaleString(locale) + " $";
+
+        document.getElementById("resultTotal").textContent =
+            data.total.toLocaleString(locale, {
+                maximumFractionDigits: 2
+            }) + " $";
+
+        result.hidden = false;
+        result.style.display = "block";
+
+        message.textContent = translate(
+            "cargoSuccess",
+            "Tarif muvaffaqiyatli hisoblandi!"
+        );
+
+        message.style.color = "#00d9ff";
+    }
+
+    form.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById("cargoName").value.trim();
+
+        const city = document.querySelector(
+            'input[name="cargoCityChoice"]:checked'
+        )?.value;
+
+        const volume = Number(
+            document.getElementById("cargoVolume").value
+        );
+
+        const weight = Number(
+            document.getElementById("cargoWeight").value
+        );
+
+        result.hidden = true;
+        result.style.display = "none";
+        message.textContent = "";
+
+        calculatedData = null;
+
+        if (
+            !name ||
+            !city ||
+            !Number.isFinite(volume) ||
+            !Number.isFinite(weight) ||
+            volume <= 0 ||
+            weight <= 0
+        ) {
+            message.textContent = translate(
+                "cargoError",
+                "Barcha maydonlarni to‘g‘ri kiriting!"
+            );
+
+            message.style.color = "#ff8995";
+            return;
+        }
+
+        const density = weight / volume;
+
+        const tariff = tariffs.find(item => density <= item.max);
+
+        if (!tariff) {
+            message.textContent = translate(
+                "cargoDensityError",
+                "1000 kg/m³ dan yuqori yuklar uchun alohida tarif belgilanadi. Biz bilan bog‘laning."
+            );
+
+            message.style.color = "#ff8995";
+            return;
+        }
+
+        const rate = tariff[city];
+        const total = volume * rate;
+
+        calculatedData = {
+            name: name,
+            city: city,
+            volume: volume,
+            weight: weight,
+            rate: rate,
+            total: total
+        };
+
+        showResult();
+    });
+
+    const languageSelect = document.getElementById("languageSelect");
+
+    if (languageSelect) {
+        languageSelect.addEventListener("change", function () {
+            if (calculatedData) showResult();
+        });
+    }
+
+});
+</script>
+
+<!-- DELIVERY PROCESS ANIMATION -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const steps = document.querySelectorAll(".process-step");
+
+    if (!steps.length || !("IntersectionObserver" in window)) {
+        steps.forEach(step => step.classList.add("show"));
+        return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach((entry) => {
+
+            if (entry.isIntersecting) {
+
+                const index = Array.from(steps).indexOf(entry.target);
+
+                setTimeout(() => {
+                    entry.target.classList.add("show");
+                }, index * 180);
+
+                observer.unobserve(entry.target);
+            }
+        });
+
+    }, {
+        threshold: 0.15
+    });
+
+    steps.forEach(step => observer.observe(step));
+
+});
+</script>
+
+<!-- FAQ ACCORDION -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const faqItems = document.querySelectorAll(".faq-item");
+
+    faqItems.forEach((item) => {
+
+        const button = item.querySelector(".faq-question");
+        const answer = item.querySelector(".faq-answer");
+
+        if (!button || !answer) return;
+
+        button.addEventListener("click", function () {
+
+            const isOpen = item.classList.contains("active");
+
+            faqItems.forEach((otherItem) => {
+
+                otherItem.classList.remove("active");
+
+                const otherButton = otherItem.querySelector(".faq-question");
+                const otherAnswer = otherItem.querySelector(".faq-answer");
+
+                if (otherButton) {
+                    otherButton.setAttribute("aria-expanded", "false");
+                }
+
+                if (otherAnswer) {
+                    otherAnswer.style.maxHeight = "0px";
+                }
+            });
+
+            if (!isOpen) {
+
+                item.classList.add("active");
+                button.setAttribute("aria-expanded", "true");
+
+                answer.style.maxHeight =
+                    answer.scrollHeight + "px";
+            }
+        });
+    });
+
+});
+</script>
+
+</body>
+</html>

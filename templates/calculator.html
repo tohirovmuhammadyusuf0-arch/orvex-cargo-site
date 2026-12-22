@@ -1,0 +1,571 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Value CARGO | Yuk kalkulatori</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #050b16;
+            color: #f4f8ff;
+            font-family: Arial, sans-serif;
+        }
+
+        .calc-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            min-height: 75px;
+            padding: 0 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(5,11,22,.94);
+            border-bottom: 1px solid rgba(126,174,255,.15);
+            backdrop-filter: blur(15px);
+        }
+
+        .calc-logo {
+            color: white;
+            font-size: 23px;
+            font-weight: 900;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .calc-logo span { color: #00d9ff; }
+
+        .calc-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .calc-nav-links a {
+            color: #aabbd2;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .calc-nav-links a:hover,
+        .calc-nav-links a.active {
+            color: #00d9ff;
+        }
+
+        .cargo-calculator {
+            min-height: 100vh;
+            padding: 130px 20px 80px;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(22,139,255,.13), transparent 35%),
+                radial-gradient(circle at 85% 75%, rgba(0,217,255,.09), transparent 35%),
+                #050b16;
+        }
+
+        .calc-container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .calc-heading {
+            text-align: center;
+            margin-bottom: 42px;
+        }
+
+        .calc-heading span {
+            color: #00d9ff;
+            letter-spacing: 4px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .calc-heading h1 {
+            font-size: clamp(30px, 5vw, 49px);
+            margin: 17px 0;
+        }
+
+        .calc-heading h1 strong { color: #00d9ff; }
+
+        .calc-heading p {
+            color: #8c9bb3;
+            line-height: 1.8;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .calc-route {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            margin-top: 25px;
+            color: #c7d9ed;
+            font-weight: bold;
+        }
+
+        .calc-route-line {
+            width: 70px;
+            height: 2px;
+            background: linear-gradient(90deg, #168bff, #00d9ff);
+            position: relative;
+        }
+
+        .calc-route-line::after {
+            content: "➜";
+            position: absolute;
+            right: -7px;
+            top: -11px;
+            color: #00d9ff;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 25px;
+        }
+
+        .calc-card {
+            background: rgba(12,25,44,.94);
+            border: 1px solid rgba(126,174,255,.17);
+            border-radius: 22px;
+            padding: 30px;
+            box-shadow: 0 20px 70px rgba(0,0,0,.2);
+        }
+
+        .calc-card h2 {
+            font-size: 21px;
+            margin: 0 0 25px;
+        }
+
+        .calc-field { margin-bottom: 20px; }
+
+        .calc-field label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 13px;
+            color: #aabbd2;
+        }
+
+        .calc-field input {
+            width: 100%;
+            padding: 15px;
+            background: #071426;
+            border: 1px solid rgba(126,174,255,.2);
+            border-radius: 11px;
+            color: white;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .calc-field input:focus {
+            border-color: #00d9ff;
+            box-shadow: 0 0 0 3px rgba(0,217,255,.08);
+        }
+
+        .calc-dimensions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .calc-button {
+            width: 100%;
+            border: none;
+            border-radius: 12px;
+            padding: 17px;
+            margin-top: 10px;
+            background: linear-gradient(100deg, #168bff, #00c9e8);
+            color: white;
+            font-weight: 800;
+            font-size: 15px;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .calc-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,217,255,.2);
+        }
+
+        .calc-result {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .result-label {
+            color: #8c9bb3;
+            font-size: 13px;
+        }
+
+        .result-price {
+            color: #00d9ff;
+            font-size: clamp(29px, 5vw, 43px);
+            font-weight: 900;
+            margin: 12px 0 25px;
+            overflow-wrap: anywhere;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(126,174,255,.12);
+            font-size: 14px;
+        }
+
+        .result-row span:first-child { color: #8c9bb3; }
+
+        .result-row strong {
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .calc-note {
+            margin-top: 25px;
+            padding: 18px;
+            background: rgba(0,217,255,.07);
+            border: 1px solid rgba(0,217,255,.18);
+            border-radius: 13px;
+            color: #c7e9f3;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .calc-contact {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .calc-contact a {
+            flex: 1;
+            text-align: center;
+            padding: 14px 8px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: white;
+            background: #168bff;
+            font-size: 13px;
+            font-weight: 800;
+            transition: .2s;
+        }
+
+        .calc-contact a:last-child { background: #159b72; }
+
+        .calc-contact a:hover { transform: translateY(-3px); }
+
+        .calc-error {
+            color: #ff7777;
+            font-size: 13px;
+            margin-top: 12px;
+            display: none;
+        }
+
+        .calc-footer {
+            padding: 25px 15px;
+            text-align: center;
+            color: #71839d;
+            font-size: 12px;
+            border-top: 1px solid rgba(126,174,255,.12);
+        }
+
+        @media(max-width: 760px) {
+            .calc-navbar {
+                padding: 0 15px;
+                min-height: 65px;
+            }
+
+            .calc-logo { font-size: 19px; }
+
+            .calc-nav-links { gap: 12px; }
+
+            .calc-nav-links a { font-size: 11px; }
+
+            .cargo-calculator { padding: 105px 14px 50px; }
+
+            .calc-grid { grid-template-columns: 1fr; }
+
+            .calc-card { padding: 22px 17px; }
+
+            .calc-dimensions { gap: 8px; }
+
+            .calc-field input {
+                padding: 13px 9px;
+                font-size: 14px;
+            }
+
+            .calc-contact { flex-direction: column; }
+        }
+
+        @media(max-width: 380px) {
+            .calc-nav-links { gap: 8px; }
+            .calc-nav-links a { font-size: 10px; }
+            .calc-logo { font-size: 16px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="calc-navbar">
+    <a href="{{ url_for('home') }}" class="calc-logo">
+        Value <span>CARGO</span>
+    </a>
+
+    <nav class="calc-nav-links">
+        <a href="{{ url_for('home') }}">Bosh sahifa</a>
+        <a href="{{ url_for('services') }}">Xizmatlar</a>
+        <a href="{{ url_for('calculator') }}" class="active">Kalkulator</a>
+        <a href="{{ url_for('contact') }}">Aloqa</a>
+    </nav>
+</header>
+
+<main>
+<section class="cargo-calculator">
+
+    <div class="calc-container">
+
+        <div class="calc-heading">
+            <span>Value CARGO CALCULATOR</span>
+
+            <h1>
+                Yuk <strong>narxini</strong> hisoblang
+            </h1>
+
+            <p>
+                Xitoydan Qo‘qongacha yukingizni yetkazib berish
+                narxini taxminan hisoblang.
+            </p>
+
+            <div class="calc-route">
+                <span>🇨🇳 XITOY</span>
+                <div class="calc-route-line"></div>
+                <span>🇺🇿 QO‘QON</span>
+            </div>
+        </div>
+
+        <div class="calc-grid">
+
+            <div class="calc-card">
+
+                <h2>📦 Yuk ma'lumotlari</h2>
+
+                <form id="cargoForm">
+
+                    <div class="calc-field">
+                        <label>Yuk nomi</label>
+                        <input
+                            type="text"
+                            id="cargoName"
+                            placeholder="Masalan: Kiyim, telefon, ehtiyot qism"
+                            required
+                        >
+                    </div>
+
+                    <div class="calc-dimensions">
+
+                        <div class="calc-field">
+                            <label>Eni (sm)</label>
+                            <input type="number" id="cargoWidth"
+                                   min="0.1" step="any"
+                                   placeholder="50" required>
+                        </div>
+
+                        <div class="calc-field">
+                            <label>Bo‘yi (sm)</label>
+                            <input type="number" id="cargoLength"
+                                   min="0.1" step="any"
+                                   placeholder="60" required>
+                        </div>
+
+                        <div class="calc-field">
+                            <label>Balandligi (sm)</label>
+                            <input type="number" id="cargoHeight"
+                                   min="0.1" step="any"
+                                   placeholder="40" required>
+                        </div>
+
+                    </div>
+
+                    <div class="calc-field">
+                        <label>Og‘irligi (kg)</label>
+                        <input type="number" id="cargoWeight"
+                               min="0.01" step="any"
+                               placeholder="15" required>
+                    </div>
+
+                    <button type="submit" class="calc-button">
+                        NARXNI HISOBLASH →
+                    </button>
+
+                    <div class="calc-error" id="calcError">
+                        Barcha maydonlarni to‘g‘ri to‘ldiring.
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="calc-card calc-result">
+
+                <h2>📊 Hisob-kitob natijasi</h2>
+
+                <div class="result-label">
+                    Taxminiy yetkazib berish narxi
+                </div>
+
+                <div class="result-price" id="resultPrice">
+                    0 so‘m
+                </div>
+
+                <div class="result-row">
+                    <span>Yuk nomi</span>
+                    <strong id="resultName">—</strong>
+                </div>
+
+                <div class="result-row">
+                    <span>Yuk hajmi</span>
+                    <strong id="resultVolume">0 m³</strong>
+                </div>
+
+                <div class="result-row">
+                    <span>Hajmiy og‘irlik</span>
+                    <strong id="resultVolWeight">0 kg</strong>
+                </div>
+
+                <div class="result-row">
+                    <span>Haqiqiy og‘irlik</span>
+                    <strong id="resultActualWeight">0 kg</strong>
+                </div>
+
+                <div class="result-row">
+                    <span>Hisobiy og‘irlik</span>
+                    <strong id="resultWeight">0 kg</strong>
+                </div>
+
+                <div class="calc-note">
+                    <strong>MUHIM ESLATMA</strong><br>
+                    Bu narx taxminiy hisoblanadi.
+                    Yuk turi, o‘lchamlari, yetkazib berish shartlari
+                    va qo‘shimcha xarajatlar sababli yakuniy narx
+                    farq qilishi mumkin.
+
+                    <br><br>
+
+                    <strong>
+                        Aniq narxni bilish uchun biz bilan bog‘laning.
+                    </strong>
+                </div>
+
+                <div class="calc-contact">
+                    <a href="tel:+998330270550">
+                        ☎ TELEFON QILISH
+                    </a>
+
+                    <a href="https://t.me/+998330270550"
+                       target="_blank" rel="noopener">
+                        TELEGRAM
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</section>
+</main>
+
+<footer class="calc-footer">
+    © 2026 Value CARGO. Barcha huquqlar himoyalangan.
+</footer>
+
+<script>
+    /*
+      VAQTINCHALIK TARIFLAR.
+      Bu qiymatlar faqat namoyish uchun.
+      Haqiqiy tarifni kompaniya tasdiqlagandan keyin almashtiramiz.
+    */
+
+    const RATE_PER_KG = 30000;
+    const RATE_PER_CUBIC_METER = 5000000;
+    const VOLUMETRIC_DIVISOR = 5000;
+
+    const form = document.getElementById("cargoForm");
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("cargoName").value.trim();
+
+        const width = Number(document.getElementById("cargoWidth").value);
+        const length = Number(document.getElementById("cargoLength").value);
+        const height = Number(document.getElementById("cargoHeight").value);
+        const weight = Number(document.getElementById("cargoWeight").value);
+
+        const error = document.getElementById("calcError");
+
+        if (
+            !name ||
+            !Number.isFinite(width) || width <= 0 ||
+            !Number.isFinite(length) || length <= 0 ||
+            !Number.isFinite(height) || height <= 0 ||
+            !Number.isFinite(weight) || weight <= 0
+        ) {
+            error.style.display = "block";
+            return;
+        }
+
+        error.style.display = "none";
+
+        // Hajmni hisoblash
+        const volume = (width * length * height) / 1000000;
+
+        // Hajmiy og'irlik
+        const volumetricWeight =
+            (width * length * height) / VOLUMETRIC_DIVISOR;
+
+        // Hisobiy og'irlik
+        const chargeableWeight = Math.max(weight, volumetricWeight);
+
+        // Narxlarni hisoblash
+        const weightPrice = chargeableWeight * RATE_PER_KG;
+        const volumePrice = volume * RATE_PER_CUBIC_METER;
+
+        const totalPrice = Math.max(weightPrice, volumePrice);
+
+        // Natijalarni chiqarish
+        document.getElementById("resultPrice").textContent =
+            Math.round(totalPrice).toLocaleString("uz-UZ") + " so‘m";
+
+        document.getElementById("resultName").textContent = name;
+
+        document.getElementById("resultVolume").textContent =
+            volume.toFixed(3) + " m³";
+
+        document.getElementById("resultVolWeight").textContent =
+            volumetricWeight.toFixed(2) + " kg";
+
+        document.getElementById("resultActualWeight").textContent =
+            weight.toFixed(2) + " kg";
+
+        document.getElementById("resultWeight").textContent =
+            chargeableWeight.toFixed(2) + " kg";
+    });
+</script>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
