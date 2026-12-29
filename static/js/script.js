@@ -798,7 +798,7 @@ if (calculatorForm) {
    ALL RATES INCLUDE EXTRA $50
 ========================================== */
 
-const EXTRA_TARIFF = 50;
+const EXTRA_TARIFF = 0;
 
 const baseCargoRates = {
     urumchi: [
@@ -1326,3 +1326,4 @@ console.log("Languages: UZ / EN / CN");
 console.log("Transport: TRUCK ONLY");
 console.log("Route: CHINA → UZBEKISTAN");
 console.log("All cargo tariffs include extra $50.");
+
