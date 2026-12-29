@@ -498,9 +498,6 @@ const cityNames = {
     qashqar: "Qashqar"
 };
 
-// HAR BIR 1 m³ TARIFIGA 50 DOLLAR QO‘SHILADI
-const QOSHIMCHA = 50;
-
 const form = document.getElementById("cargoForm");
 
 form.addEventListener("submit", function(event) {
@@ -545,10 +542,11 @@ form.addEventListener("submit", function(event) {
 
     error.style.display = "none";
 
-    // Jadvaldagi tarif + 50 dollar
-    const finalRate = selectedRate.rate + QOSHIMCHA;
+    // Qo‘shimcha 50 dollar yo‘q.
+    // Faqat jadvaldagi asl tarif olinadi.
+    const finalRate = selectedRate.rate;
 
-    // Umumiy narx
+    // Umumiy narx = hajm × 1 m³ tarifi
     const totalPrice = volume * finalRate;
 
     document.getElementById("resultPrice").textContent =
